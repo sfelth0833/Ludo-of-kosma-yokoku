@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludo of Kosma</title>
+<meta name="description" content="これは2dアクションゲームじゃ無いです。ジャンル:アクションゲーム 2027年1月1日公開 無料 Windows / ブラウザ">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ludo of Kosma">
+<meta property="og:title" content="Ludo of Kosma">
+<meta property="og:description" content="これは2dアクションゲームじゃ無いです。ジャンル:アクションゲーム 2027年1月1日公開 無料">
+<meta property="og:url" content="https://sfelth0833.github.io/ludo-of-kosma/">
+<meta property="og:image" content="https://sfelth0833.github.io/ludo-of-kosma/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ludo of Kosma">
+<meta name="twitter:description" content="これは2dアクションゲームじゃ無いです。ジャンル:アクションゲーム 2027年1月1日公開 無料">
+<meta name="twitter:image" content="https://sfelth0833.github.io/ludo-of-kosma/img/og.png">
+<style>
+@font-face { font-family: "Dot"; src: url("font/dot.woff2") format("woff2"); font-display: swap; }
+:root { --bg: #07090f; --panel: #0d1424; --line: #1f3a5a; --cyan: #3fc8f0; --cyan2: #8fe4ff; --lav: #c4b8ff; --text: #e6ecff; --dim: #8b96b8; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Dot", "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.8; -webkit-font-smoothing: none; }
+img, video { display: block; max-width: 100%; }
+.px { image-rendering: pixelated; }
+a { color: var(--cyan2); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+.hero { position: relative; }
+.hero img { width: 100%; height: auto; max-height: 82vh; object-fit: cover; }
+.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--bg)); }
+.lead { text-align: center; margin-top: -40px; position: relative; z-index: 1; }
+.catch { font-size: clamp(15px, 4.6vw, 30px); margin: 0; white-space: nowrap; }
+.genre { color: var(--lav); font-size: clamp(16px, 3vw, 22px); margin: 4px 0 24px; }
+.date { font-size: clamp(22px, 4.5vw, 34px); color: var(--cyan2); margin: 0; letter-spacing: .05em; }
+.meta { color: var(--dim); margin: 4px 0 0; }
+.cta { margin: 28px 0 8px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 12px 26px; border: 2px solid var(--cyan); background: #0b2238; color: var(--text); text-decoration: none; font: inherit; font-size: 18px; cursor: pointer; }
+.btn:hover, .btn:focus-visible { background: #12395a; outline: none; }
+.btn.sub { border-color: var(--lav); background: #1a1736; }
+.btn.sub:hover, .btn.sub:focus-visible { background: #29234f; }
+.count { color: var(--lav); font-size: 18px; }
+.small { color: var(--dim); font-size: 14px; }
+section { padding: 56px 0 8px; }
+h2 { font-size: clamp(22px, 4vw, 30px); font-weight: normal; margin: 0 0 8px; color: var(--cyan2); border-left: 6px solid var(--cyan); padding-left: 12px; line-height: 1.4; }
+h2 + p { margin-top: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.pair img, .grid img { width: 100%; border: 1px solid var(--line); cursor: zoom-in; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+.video { border: 1px solid var(--line); width: 100%; }
+.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+.credits { color: var(--dim); }
+.credits dt { color: var(--lav); }
+.credits dd { margin: 0 0 8px; }
+footer { padding: 48px 0 64px; text-align: center; color: var(--dim); font-size: 14px; }
+.box { display: none; position: fixed; inset: 0; background: rgba(4, 6, 12, .92); z-index: 10; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
+.box.on { display: flex; }
+.box img { max-height: 92vh; width: auto; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } .lead { margin-top: -16px; } }
+</style>
+</head>
+<body>
+<header class="hero"><img class="px" src="img/hero.png" alt="Ludo of Kosma" width="1440" height="810"></header>
+<main class="wrap">
+	<div class="lead">
+		<p class="catch">これは2dアクションゲームじゃ無いです。</p>
+		<p class="genre">ジャンル:アクションゲーム</p>
+		<p class="date">2027年1月1日 公開</p>
+		<p class="meta">無料 / Windows / ブラウザ</p>
+		<div class="cta" data-after hidden>
+			<a class="btn" data-itch href="#" target="_blank" rel="noopener">itch.ioで遊ぶ</a>
+		</div>
+		<div class="cta" data-before>
+			<p class="count" id="count"></p>
+		</div>
+		<div class="cta"><a class="btn sub" id="share" href="#" target="_blank" rel="noopener">Xでシェア</a></div>
+	</div>
+
+	<section>
+		<video class="video" src="media/clip.mp4" poster="img/pv_poster.png" autoplay muted loop playsinline controls preload="metadata"></video>
+	</section>
+
+	<section>
+		<h2>50種類のLudoで戦う</h2>
+		<p>タワー崩し ドミノ すごろく 将棋 じゃんけん FPS…<br>3つまで持って戦う<br>直接殴るよりこっちの方がおすすめ</p>
+		<div class="pair"><img class="px" src="img/03_ludo_cutin.png" alt="Ludoを使う" loading="lazy"><img class="px" src="img/06_ludo_list.png" alt="Ludoを選ぶ" loading="lazy"></div>
+	</section>
+
+	<section>
+		<h2>誰も壊さず進むか 壊して進むか</h2>
+		<p>エンドは5つ</p>
+		<div class="pair"><img class="px" src="img/04_delta.png" alt="ショールーム" loading="lazy"><img class="px" src="img/08_castle.png" alt="スティグマの城" loading="lazy"></div>
+	</section>
+
+	<section>
+		<h2>スクリーンショット</h2>
+		<div class="grid">
+			<img class="px" src="img/01_title.png" alt="タイトル" loading="lazy">
+			<img class="px" src="img/02_battle.png" alt="戦闘" loading="lazy">
+			<img class="px" src="img/05_unbreak.png" alt="UNBREAK" loading="lazy">
+			<img class="px" src="img/07_forest.png" alt="森" loading="lazy">
+		</div>
+	</section>
+
+	<section id="play">
+		<h2>遊ぶ</h2>
+		<p>無料 / Windows / ブラウザ</p>
+		<div class="row" data-after hidden><a class="btn" data-itch href="#" target="_blank" rel="noopener">itch.ioで遊ぶ</a></div>
+		<p class="count" data-before id="count2"></p>
+	</section>
+
+	<section>
+		<h2>クレジット</h2>
+		<dl class="credits">
+			<dt>絵・曲・プログラム</dt><dd>sfelth</dd>
+			<dt>プログラムアシスト</dt><dd>claude</dd>
+			<dt>制作</dt><dd>godot engine</dd>
+		</dl>
+	</section>
+</main>
+<footer>Ludo of Kosma</footer>
+<div class="box" id="box"><img class="px" alt=""></div>
+<script>
+(function () {
+	var RELEASE = new Date('2027-01-01T00:00:00+09:00');
+	var URL_SELF = 'https://sfelth0833.github.io/ludo-of-kosma/';
+	var ITCH_URL = 'https://sfelth.itch.io/ludo-of-kosma';
+	var released = function () { return Date.now() >= RELEASE.getTime() || location.hash === '#preview'; };
+	function apply() {
+		var on = released();
+		document.querySelectorAll('[data-after]').forEach(function (e) { e.hidden = !on; });
+		document.querySelectorAll('[data-before]').forEach(function (e) { e.hidden = on; });
+		if (on) return false;
+		var s = Math.max(0, Math.floor((RELEASE.getTime() - Date.now()) / 1000));
+		var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
+		var t = '1月1日 0時に公開 あと' + (d > 0 ? d + '日' : '') + h + '時間' + m + '分';
+		document.getElementById('count').textContent = t;
+		document.getElementById('count2').textContent = t;
+		return true;
+	}
+	if (apply()) { var timer = setInterval(function () { if (!apply()) clearInterval(timer); }, 10000); }
+	window.addEventListener('hashchange', apply);
+
+	document.querySelectorAll('[data-itch]').forEach(function (a) { a.href = ITCH_URL; });
+	document.getElementById('share').href = 'https://x.com/intent/post?text=' + encodeURIComponent('Ludo of Kosma') + '&url=' + encodeURIComponent(URL_SELF) + '&hashtags=LudoofKosma';
+
+
+	var box = document.getElementById('box'), big = box.querySelector('img');
+	document.querySelectorAll('.pair img, .grid img').forEach(function (i) {
+		i.addEventListener('click', function () { big.src = i.src; box.classList.add('on'); });
+	});
+	box.addEventListener('click', function () { box.classList.remove('on'); });
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('on'); });
+}());
+</script>
+</body>
+</html>

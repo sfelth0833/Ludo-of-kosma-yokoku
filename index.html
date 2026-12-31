@@ -2,161 +2,454 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ludo of Kosma</title>
-<meta name="description" content="これは2dアクションゲームじゃ無いです。ジャンル:アクションゲーム 2027年1月1日公開 無料 Windows / ブラウザ">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ludo of Kosma | 2027.1.1 無料公開</title>
+<meta name="description" content="もう2dアクションではない。戦いの途中で別のゲームが始まる2Dアクション。2027年1月1日 無料公開。">
 <meta name="theme-color" content="#07090f">
-<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Ludo of Kosma">
-<meta property="og:title" content="Ludo of Kosma">
-<meta property="og:description" content="これは2dアクションゲームじゃ無いです。ジャンル:アクションゲーム 2027年1月1日公開 無料">
+<meta property="og:title" content="Ludo of Kosma | 2027.1.1 無料公開">
+<meta property="og:description" content="もう2dアクションではない。戦いの途中で別のゲームが始まる2Dアクション。">
 <meta property="og:url" content="https://sfelth0833.github.io/ludo-of-kosma/">
 <meta property="og:image" content="https://sfelth0833.github.io/ludo-of-kosma/img/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ludo of Kosma">
-<meta name="twitter:description" content="これは2dアクションゲームじゃ無いです。ジャンル:アクションゲーム 2027年1月1日公開 無料">
+<meta name="twitter:title" content="Ludo of Kosma | 2027.1.1 無料公開">
+<meta name="twitter:description" content="もう2dアクションではない。">
 <meta name="twitter:image" content="https://sfelth0833.github.io/ludo-of-kosma/img/og.png">
 <style>
-@font-face { font-family: "Dot"; src: url("font/dot.woff2") format("woff2"); font-display: swap; }
-:root { --bg: #07090f; --panel: #0d1424; --line: #1f3a5a; --cyan: #3fc8f0; --cyan2: #8fe4ff; --lav: #c4b8ff; --text: #e6ecff; --dim: #8b96b8; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: "Dot", "Hiragino Sans", "Noto Sans JP", sans-serif; line-height: 1.8; -webkit-font-smoothing: none; }
-img, video { display: block; max-width: 100%; }
-.px { image-rendering: pixelated; }
-a { color: var(--cyan2); }
-.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.hero { position: relative; }
-.hero img { width: 100%; height: auto; max-height: 82vh; object-fit: cover; }
-.hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: linear-gradient(transparent, var(--bg)); }
-.lead { text-align: center; margin-top: -40px; position: relative; z-index: 1; }
-.catch { font-size: clamp(15px, 4.6vw, 30px); margin: 0; white-space: nowrap; }
-.genre { color: var(--lav); font-size: clamp(16px, 3vw, 22px); margin: 4px 0 24px; }
-.date { font-size: clamp(22px, 4.5vw, 34px); color: var(--cyan2); margin: 0; letter-spacing: .05em; }
-.meta { color: var(--dim); margin: 4px 0 0; }
-.cta { margin: 28px 0 8px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-.btn { display: inline-block; padding: 12px 26px; border: 2px solid var(--cyan); background: #0b2238; color: var(--text); text-decoration: none; font: inherit; font-size: 18px; cursor: pointer; }
-.btn:hover, .btn:focus-visible { background: #12395a; outline: none; }
-.btn.sub { border-color: var(--lav); background: #1a1736; }
-.btn.sub:hover, .btn.sub:focus-visible { background: #29234f; }
-.count { color: var(--lav); font-size: 18px; }
-.small { color: var(--dim); font-size: 14px; }
-section { padding: 56px 0 8px; }
-h2 { font-size: clamp(22px, 4vw, 30px); font-weight: normal; margin: 0 0 8px; color: var(--cyan2); border-left: 6px solid var(--cyan); padding-left: 12px; line-height: 1.4; }
-h2 + p { margin-top: 0; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-.pair img, .grid img { width: 100%; border: 1px solid var(--line); cursor: zoom-in; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
-.video { border: 1px solid var(--line); width: 100%; }
-.row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-.credits { color: var(--dim); }
-.credits dt { color: var(--lav); }
-.credits dd { margin: 0 0 8px; }
-footer { padding: 48px 0 64px; text-align: center; color: var(--dim); font-size: 14px; }
-.box { display: none; position: fixed; inset: 0; background: rgba(4, 6, 12, .92); z-index: 10; align-items: center; justify-content: center; padding: 16px; cursor: zoom-out; }
-.box.on { display: flex; }
-.box img { max-height: 92vh; width: auto; }
-[hidden] { display: none !important; }
-@media (max-width: 720px) { .pair { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } .lead { margin-top: -16px; } }
+@font-face{font-family:Dot;src:url(font/dot.woff2) format("woff2");font-display:block}
+:root{--bg:#05070d;--navy:#0b1328;--line:#1d2c52;--cyan:#3fe0d0;--sky:#8fe4ff;--red:#ff5a4e;--pink:#ff4fa8;--violet:#8a7bff;--white:#eef6ff;--dim:#7d8db0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--white);font-family:Dot,monospace;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:none;font-smooth:never}
+img,video,canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.px{image-rendering:pixelated}
+/* CRT */
+#crt{position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+#vig{position:fixed;inset:0;pointer-events:none;z-index:89;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+#stars{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+/* boot */
+#boot{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;transition:opacity .25s}
+#boot.out{opacity:0;pointer-events:none}
+#boot .bx{width:min(360px,80vw)}
+#boot .bar{position:relative;height:10px;border:2px solid var(--cyan);margin-top:44px}
+#boot .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--cyan)}
+#boot .run{position:absolute;bottom:12px;left:0;width:64px;height:64px;background:url(spr/alpha_move.png) 0 0/256px 64px;image-rendering:pixelated;transform:translateX(-32px)}
+#boot .pct{margin-top:10px;text-align:right;color:var(--cyan);font-size:22px;letter-spacing:2px}
+#flash{position:fixed;inset:0;z-index:99;background:#fff;opacity:0;pointer-events:none}
+#flash.on{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+body.shake main{animation:shake .35s}
+@keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+/* top bar like game */
+#top{position:fixed;top:10px;right:10px;z-index:80;display:flex;gap:6px}
+#top button,#top a{border:2px solid #9fb6d8;background:rgba(8,14,32,.85);padding:2px 10px;font-size:14px;color:var(--white)}
+#top button:hover,#top a:hover{background:var(--cyan);color:#05070d}
+/* hero */
+#hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;text-align:center;padding:80px 16px 60px}
+#hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15) brightness(.42);transform:scale(1.04)}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.3),rgba(5,7,13,.1) 40%,var(--bg) 98%)}
+.hcon{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.frame{position:relative;padding:18px 34px;border-top:3px solid var(--cyan);border-bottom:3px solid var(--cyan);box-shadow:0 -6px 0 -3px rgba(63,224,208,.35),0 6px 0 -3px rgba(63,224,208,.35)}
+.logo{position:relative;width:clamp(200px,38vw,400px);aspect-ratio:1}
+.logo img{position:absolute;inset:0;width:100%;height:100%}
+.logo .g1{mix-blend-mode:screen;filter:drop-shadow(0 0 0 var(--red));opacity:0}
+.logo .g2{mix-blend-mode:screen;opacity:0}
+.logo.glitch .g1{opacity:.8;transform:translate(-6px,2px);filter:hue-rotate(140deg) saturate(3)}
+.logo.glitch .g2{opacity:.8;transform:translate(6px,-2px);filter:hue-rotate(-60deg) saturate(3)}
+.logo.glitch .m{clip-path:inset(30% 0 40% 0);transform:translateX(8px)}
+.catch{margin-top:22px;font-size:clamp(22px,4.6vw,44px);color:var(--red);letter-spacing:2px;text-shadow:0 0 18px rgba(255,90,78,.55),3px 3px 0 #2a0610;min-height:1.6em}
+.catch .cur{display:inline-block;width:.55em;height:1em;background:var(--red);vertical-align:-.12em;animation:blink .7s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.date{margin-top:8px;font-size:clamp(16px,2.6vw,22px);color:var(--sky);letter-spacing:3px}
+.count{margin-top:14px;display:flex;gap:10px;justify-content:center;font-size:clamp(26px,6vw,52px);line-height:1}
+.count div{min-width:2.3ch;padding:8px 6px 6px;background:rgba(8,14,32,.8);border:2px solid var(--line);box-shadow:inset 0 -4px 0 rgba(0,0,0,.4)}
+.count small{display:block;font-size:12px;color:var(--dim);margin-top:4px;letter-spacing:1px}
+.btns{margin-top:28px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{position:relative;display:inline-block;padding:14px 26px 12px;font-size:20px;border:3px solid var(--cyan);background:rgba(8,14,32,.85);color:var(--white);box-shadow:5px 5px 0 #0a3b3a;transition:transform .08s,box-shadow .08s;min-width:220px;text-align:center}
+.btn:hover{background:var(--cyan);color:#05070d}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #0a3b3a}
+.btn.red{border-color:var(--red);box-shadow:5px 5px 0 #4a0f12}
+.btn.red:hover{background:var(--red);color:#05070d}
+.btn small{display:block;font-size:12px;opacity:.8}
+.scroll{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:2;color:var(--cyan);font-size:22px;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* sections */
+section{position:relative;padding:110px 18px}
+.wrap{max-width:1120px;margin:0 auto}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:38px}
+.head .no{font-size:14px;color:var(--cyan);border:2px solid var(--cyan);padding:0 8px}
+.head h2{font-size:clamp(28px,5vw,48px);font-weight:normal;letter-spacing:2px;position:relative}
+.head .ln{flex:1;height:3px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s}
+.rv.in{opacity:1;transform:none}
+h2.gl.in{animation:glitchin .6s steps(2)}
+@keyframes glitchin{0%{clip-path:inset(0 0 80% 0);transform:translateX(-12px);color:var(--red)}25%{clip-path:inset(60% 0 0 0);transform:translateX(10px);color:var(--sky)}50%{clip-path:inset(20% 0 40% 0);transform:translateX(-6px)}100%{clip-path:inset(0);transform:none}}
+/* channel switch band */
+.band{height:46px;overflow:hidden;position:relative;background:#000;border-top:2px solid var(--line);border-bottom:2px solid var(--line)}
+.band .tk{position:absolute;white-space:nowrap;top:8px;font-size:22px;color:#24365f;animation:tick 30s linear infinite;letter-spacing:6px}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* concept */
+#concept{padding:0}
+#concept .tall{height:260vh;position:relative}
+#concept .stick{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden}
+.stage{position:relative;width:min(92vw,960px);aspect-ratio:16/9;border:3px solid var(--line);box-shadow:0 0 0 6px #000,0 20px 60px rgba(0,0,0,.6)}
+.stage .after{position:absolute;inset:0;background:url(img/04_sugoroku3d.png) center/cover;image-rendering:pixelated}
+.stage .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(5,1fr)}
+.stage .tiles i{background-image:url(img/03_race_stigma.png);background-size:800% 500%;image-rendering:pixelated;will-change:transform}
+.stage .cr{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.95),rgba(143,228,255,.6) 20%,transparent 60%);opacity:0}
+.ctext{text-align:center;font-size:clamp(20px,4vw,40px);text-shadow:3px 3px 0 #000;min-height:1.5em}
+.ctext.t2{color:var(--red);opacity:0;text-shadow:0 0 18px rgba(255,90,78,.6),3px 3px 0 #000}
+.glabel{position:absolute;top:10px;left:10px;font-size:14px;background:#000;padding:2px 8px;border:2px solid var(--cyan);color:var(--cyan)}
+/* ludo */
+.big50{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:30px}
+.big50 b{font-weight:normal;font-size:clamp(90px,18vw,190px);line-height:.85;color:var(--cyan);text-shadow:6px 6px 0 #0a3b3a,0 0 40px rgba(63,224,208,.35)}
+.big50 p{font-size:clamp(18px,2.6vw,26px);padding-bottom:10px}
+.sub{font-size:16px;color:var(--sky);margin:26px 0 12px;display:flex;align-items:center;gap:10px}
+.sub::before{content:"";width:14px;height:14px;background:var(--cyan);box-shadow:4px 4px 0 #0a3b3a}
+.sub.r::before{background:var(--red);box-shadow:4px 4px 0 #4a0f12}
+.grid{display:grid;gap:12px}.g5{grid-template-columns:repeat(5,1fr)}.g6{grid-template-columns:repeat(6,1fr)}
+@media (max-width:1000px){.g5,.g6{grid-template-columns:repeat(3,1fr)}}
+.card{position:relative;border:3px solid var(--line);background:#000;overflow:hidden;transition:transform .12s,border-color .12s}
+.card video{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card span{position:absolute;left:0;bottom:0;padding:3px 12px 1px;background:rgba(5,7,13,.9);font-size:17px;border-top:2px solid var(--line);border-right:2px solid var(--line)}
+.card:hover{transform:translateY(-4px);border-color:var(--cyan)}
+.card.r:hover{border-color:var(--red)}
+.card:hover span{color:var(--cyan)}
+.card.r:hover span{color:var(--red)}
+/* chars */
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.ch{position:relative;cursor:pointer;background:linear-gradient(180deg,var(--navy),#05070d);border:3px solid var(--line);overflow:hidden;transition:border-color .12s}
+.ch .pic{position:relative;aspect-ratio:2/3;overflow:hidden}
+.ch .pic::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 2px,transparent 2px 8px)}
+.ch img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto}
+.ch img.b{opacity:0}
+.ch.on img.a{opacity:0}.ch.on img.b{opacity:1}
+.ch.on .pic{animation:chg .25s steps(2)}
+@keyframes chg{0%{filter:hue-rotate(90deg);transform:translateX(-4px)}50%{filter:invert(1);transform:translateX(3px)}100%{filter:none;transform:none}}
+.ch .nm{padding:8px 12px 0;font-size:22px;line-height:1.3}
+.ch .nm small{display:block;font-size:12px;color:var(--dim)}
+.ch q{display:block;padding:2px 12px 14px;font-size:14px;color:var(--sky);quotes:"「" "」"}
+.ch:hover{border-color:var(--c,var(--cyan))}
+.ch .bar{height:4px;background:var(--c,var(--cyan))}
+/* make */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.shot{border:3px solid var(--line);background:#000;position:relative}
+.shot img{width:100%;height:auto}
+.shot p{padding:10px 14px 8px;font-size:17px}
+.shot p b{font-weight:normal;color:var(--cyan)}
+/* trailer */
+.tv{position:relative;border:3px solid var(--cyan);box-shadow:8px 8px 0 #0a3b3a;background:#000}
+.tv video{width:100%;height:auto;aspect-ratio:16/9}
+/* play */
+#play{text-align:center;overflow:hidden}
+#play .bgv{position:absolute;inset:0;opacity:.18;background:url(img/02_burst.png) center/cover;image-rendering:pixelated}
+#play h2{font-weight:normal;font-size:clamp(28px,6vw,64px);color:var(--red);text-shadow:0 0 22px rgba(255,90,78,.5),4px 4px 0 #2a0610;letter-spacing:2px}
+#play .meta{margin-top:12px;color:var(--sky);font-size:18px}
+#play .btns{margin-top:30px}
+.share{margin-top:26px;display:inline-block;border-bottom:2px solid var(--dim);color:var(--dim);font-size:15px}
+.share:hover{color:var(--white);border-color:var(--white)}
+footer{padding:40px 18px 60px;text-align:center;color:var(--dim);font-size:14px;border-top:2px solid var(--line)}
+footer dl{display:inline-grid;grid-template-columns:auto auto;gap:2px 16px;text-align:left}
+footer dt{color:var(--dim)}footer dd{color:var(--white)}
+/* cut-in + intrusion */
+#cutin{position:fixed;left:0;right:0;top:38%;height:86px;z-index:95;pointer-events:none;display:none;overflow:hidden}
+#cutin.on{display:block}
+#cutin .s{position:absolute;inset:0;background:linear-gradient(90deg,var(--red),#7a1018 40%,var(--red));transform:skewY(-4deg) translateX(-110%);animation:cin .9s cubic-bezier(.2,.9,.2,1) forwards;box-shadow:0 0 0 4px #000,0 0 0 6px var(--white)}
+#cutin .t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;font-size:clamp(26px,5vw,44px);color:var(--white);text-shadow:3px 3px 0 #000;transform:translateX(120%);animation:cin2 .9s cubic-bezier(.2,.9,.2,1) .05s forwards}
+#cutin .t img{height:40px;width:auto}
+@keyframes cin{0%{transform:skewY(-4deg) translateX(-110%)}35%,70%{transform:skewY(-4deg) translateX(0)}100%{transform:skewY(-4deg) translateX(110%)}}
+@keyframes cin2{0%{transform:translateX(120%)}35%,70%{transform:translateX(0)}100%{transform:translateX(-120%)}}
+#mg{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:94;width:min(560px,94vw);background:#05070d;border:3px solid var(--red);box-shadow:0 0 0 4px #000,8px 8px 0 #4a0f12;transition:transform .3s cubic-bezier(.2,.9,.2,1)}
+#mg.on{transform:translate(-50%,0)}
+#mg .hd{display:flex;justify-content:space-between;align-items:center;padding:4px 10px;background:var(--red);color:#05070d;font-size:16px}
+#mg .hd button{font-size:18px;color:#05070d;padding:0 6px}
+#mg canvas{width:100%;height:auto;aspect-ratio:480/200;touch-action:manipulation;cursor:pointer}
+#mg .ft{display:flex;justify-content:space-between;padding:3px 10px;font-size:13px;color:var(--dim)}
+#mg .ft b{font-weight:normal;color:var(--cyan)}
+@media (max-width:720px){
+ section{padding:80px 14px}
+ .two{grid-template-columns:1fr}
+ .g5,.g6{grid-template-columns:repeat(2,1fr);gap:8px}
+ .g5 .card:last-child{grid-column:span 2}
+ .card span{font-size:13px;padding:2px 8px 0}
+ .chars{grid-template-columns:repeat(2,1fr);gap:8px}
+ .ch .nm{font-size:18px}
+ .ch q{font-size:12px}
+ .btn{min-width:0;width:100%;max-width:320px}
+ #top button,#top a{font-size:12px;padding:1px 7px}
+ .count small{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hero"><img class="px" src="img/hero.png" alt="Ludo of Kosma" width="1440" height="810"></header>
-<main class="wrap">
-	<div class="lead">
-		<p class="catch">これは2dアクションゲームじゃ無いです。</p>
-		<p class="genre">ジャンル:アクションゲーム</p>
-		<p class="date">2027年1月1日 公開</p>
-		<p class="meta">無料 / Windows / ブラウザ</p>
-		<div class="cta" data-after hidden>
-			<a class="btn" data-itch href="#" target="_blank" rel="noopener">itch.ioで遊ぶ</a>
+<canvas id="stars"></canvas>
+<div id="crt"></div><div id="vig"></div><div id="flash"></div>
+
+<div id="boot" aria-hidden="true"><div class="bx"><div class="bar"><div class="run"></div><div class="fill"></div></div><div class="pct">0%</div></div></div>
+
+<div id="top">
+	<button id="snd" aria-label="音">音:OFF</button>
+	<button id="intr">割り込み:ON</button>
+</div>
+
+<main>
+<header id="hero">
+	<video autoplay muted loop playsinline preload="auto" poster="img/pv_poster.png"><source src="media/hero.mp4" type="video/mp4"></video>
+	<div class="hcon">
+		<div class="frame"><div class="logo" id="logo"><img class="g1 px" src="img/logo.png" alt=""><img class="g2 px" src="img/logo.png" alt=""><img class="m px" src="img/logo.png" alt="Ludo of Kosma"></div></div>
+		<p class="catch" id="catch"><span></span><i class="cur"></i></p>
+		<p class="date">2027.1.1 無料公開</p>
+		<div class="count" id="count"><div><b id="cd">00</b><small>日</small></div><div><b id="ch">00</b><small>時間</small></div><div><b id="cm">00</b><small>分</small></div><div><b id="cs">00</b><small>秒</small></div></div>
+		<div class="btns">
+			<a class="btn" href="https://sfelth0833.itch.io/ludo-of-kosma" target="_blank" rel="noopener" data-sh>itch.ioで遊ぶ<small id="itchsub">1/1 0:00 公開</small></a>
+			<a class="btn red" href="https://unityroom.com/games/ludo_of_kosma_test" target="_blank" rel="noopener" data-sh>体験版を遊ぶ<small>ブラウザですぐ遊べる</small></a>
 		</div>
-		<div class="cta" data-before>
-			<p class="count" id="count"></p>
-		</div>
-		<div class="cta"><a class="btn sub" id="share" href="#" target="_blank" rel="noopener">Xでシェア</a></div>
 	</div>
+	<a class="scroll" href="#concept" aria-label="下へ">▼</a>
+</header>
 
-	<section>
-		<video class="video" src="media/clip.mp4" poster="img/pv_poster.png" autoplay muted loop playsinline controls preload="metadata"></video>
-	</section>
+<div class="band"><div class="tk" id="tk1"></div></div>
 
-	<section>
-		<h2>50種類のLudoで戦う</h2>
-		<p>タワー崩し ドミノ すごろく 将棋 じゃんけん FPS…<br>3つまで持って戦う<br>直接殴るよりこっちの方がおすすめ</p>
-		<div class="pair"><img class="px" src="img/03_ludo_cutin.png" alt="Ludoを使う" loading="lazy"><img class="px" src="img/06_ludo_list.png" alt="Ludoを選ぶ" loading="lazy"></div>
-	</section>
-
-	<section>
-		<h2>誰も壊さず進むか 壊して進むか</h2>
-		<p>エンドは5つ</p>
-		<div class="pair"><img class="px" src="img/04_delta.png" alt="ショールーム" loading="lazy"><img class="px" src="img/08_castle.png" alt="スティグマの城" loading="lazy"></div>
-	</section>
-
-	<section>
-		<h2>スクリーンショット</h2>
-		<div class="grid">
-			<img class="px" src="img/01_title.png" alt="タイトル" loading="lazy">
-			<img class="px" src="img/02_battle.png" alt="戦闘" loading="lazy">
-			<img class="px" src="img/05_unbreak.png" alt="UNBREAK" loading="lazy">
-			<img class="px" src="img/07_forest.png" alt="森" loading="lazy">
+<section id="concept">
+	<div class="tall" id="ctall">
+		<div class="stick">
+			<p class="ctext t1" id="t1">2Dで戦っていると</p>
+			<div class="stage" id="stage">
+				<div class="after"></div>
+				<div class="tiles" id="tiles"></div>
+				<div class="cr" id="cr"></div>
+				<span class="glabel" id="glabel">2D</span>
+			</div>
+			<p class="ctext t2" id="t2">もう2dアクションではない</p>
 		</div>
-	</section>
+	</div>
+</section>
 
-	<section id="play">
-		<h2>遊ぶ</h2>
-		<p>無料 / Windows / ブラウザ</p>
-		<div class="row" data-after hidden><a class="btn" data-itch href="#" target="_blank" rel="noopener">itch.ioで遊ぶ</a></div>
-		<p class="count" data-before id="count2"></p>
-	</section>
+<section id="ludo">
+	<div class="wrap">
+		<div class="head"><span class="no">01</span><h2 class="gl rv">Ludo</h2><span class="ln"></span></div>
+		<div class="big50 rv"><b id="n50">0</b><p>種類のゲームで戦う</p></div>
+		<p class="sub rv">付けると戦い方が変わる</p>
+		<div class="grid g5 rv">
+			<div class="card"><video muted loop playsinline preload="none" data-src="media/race.mp4"></video><span>レース</span></div>
+			<div class="card"><video muted loop playsinline preload="none" data-src="media/baseball.mp4"></video><span>野球</span></div>
+			<div class="card"><video muted loop playsinline preload="none" data-src="media/sandbox.mp4"></video><span>サンドボックス</span></div>
+			<div class="card"><video muted loop playsinline preload="none" data-src="media/mmo.mp4"></video><span>MMORPG</span></div>
+			<div class="card"><video muted loop playsinline preload="none" data-src="media/tower.mp4"></video><span>タワー崩し</span></div>
+		</div>
+		<p class="sub r rv">ボスとの決戦は別のゲームで決まる</p>
+		<div class="grid g6 rv">
+			<div class="card r"><video muted loop playsinline preload="none" data-src="media/sugoroku.mp4"></video><span>すごろく</span></div>
+			<div class="card r"><video muted loop playsinline preload="none" data-src="media/rhythm.mp4"></video><span>音ゲー</span></div>
+			<div class="card r"><video muted loop playsinline preload="none" data-src="media/billiards.mp4"></video><span>ビリヤード</span></div>
+			<div class="card r"><video muted loop playsinline preload="none" data-src="media/tennis.mp4"></video><span>テニス</span></div>
+			<div class="card r"><video muted loop playsinline preload="none" data-src="media/chess.mp4"></video><span>チェス</span></div>
+			<div class="card r"><video muted loop playsinline preload="none" data-src="media/basket.mp4"></video><span>バスケ</span></div>
+		</div>
+	</div>
+</section>
 
-	<section>
-		<h2>クレジット</h2>
-		<dl class="credits">
-			<dt>絵・曲・プログラム</dt><dd>sfelth</dd>
-			<dt>プログラムアシスト</dt><dd>claude</dd>
-			<dt>制作</dt><dd>godot engine</dd>
-		</dl>
-	</section>
+<div class="band"><div class="tk" id="tk2"></div></div>
+
+<section id="chars">
+	<div class="wrap">
+		<div class="head"><span class="no">02</span><h2 class="gl rv">キャラクター</h2><span class="ln"></span></div>
+		<div class="chars rv" id="charlist"></div>
+	</div>
+</section>
+
+<section id="make">
+	<div class="wrap">
+		<div class="head"><span class="no">03</span><h2 class="gl rv">自分で作る</h2><span class="ln"></span></div>
+		<div class="two">
+			<div class="shot rv"><img src="img/10_lab.png" alt="" loading="lazy"><p><b>ブロックを組んで</b> 自分だけのLudoを作れる</p></div>
+			<div class="shot rv"><img src="img/09_sandbox.png" alt="" loading="lazy"><p><b>描いた形が</b> そのまま技になる</p></div>
+		</div>
+	</div>
+</section>
+
+<section id="trailer">
+	<div class="wrap">
+		<div class="head"><span class="no">04</span><h2 class="gl rv">トレーラー</h2><span class="ln"></span></div>
+		<div class="tv rv"><video controls playsinline preload="none" poster="img/pv_poster.png"><source src="media/trailer.mp4" type="video/mp4"></video></div>
+	</div>
+</section>
+
+<section id="play">
+	<div class="bgv"></div>
+	<div class="wrap" style="position:relative">
+		<h2 class="rv">もう2dアクションではない</h2>
+		<p class="meta rv">2027.1.1 無料公開 / Windows・ブラウザ</p>
+		<div class="btns rv">
+			<a class="btn" href="https://sfelth0833.itch.io/ludo-of-kosma" target="_blank" rel="noopener" data-sh>itch.ioで遊ぶ<small id="itchsub2">1/1 0:00 公開</small></a>
+			<a class="btn red" href="https://unityroom.com/games/ludo_of_kosma_test" target="_blank" rel="noopener" data-sh>体験版を遊ぶ<small>unityroom</small></a>
+		</div>
+		<a class="share rv" id="share" target="_blank" rel="noopener">Xでシェアする</a>
+	</div>
+</section>
 </main>
-<footer>Ludo of Kosma</footer>
-<div class="box" id="box"><img class="px" alt=""></div>
+
+<footer>
+	<dl><dt>タイトル</dt><dd>Ludo of Kosma</dd><dt>絵・曲・プログラム</dt><dd>sfelth</dd></dl>
+</footer>
+
+<div id="cutin"><div class="s"></div><div class="t"><img class="px" src="img/cutin.png" alt=""><span id="cutname">Ludo</span></div></div>
+<div id="mg" role="dialog" aria-label="Ludo">
+	<div class="hd"><span id="mgname">Ludo</span><button id="mgx" aria-label="閉じる">×</button></div>
+	<canvas id="mgc" width="480" height="200"></canvas>
+	<div class="ft"><span id="mghint"></span><b id="mgscore">0</b></div>
+</div>
+<audio id="bgm" src="media/title.mp3" loop preload="none"></audio>
+
 <script>
-(function () {
-	var RELEASE = new Date('2027-01-01T00:00:00+09:00');
-	var URL_SELF = 'https://sfelth0833.github.io/ludo-of-kosma/';
-	var ITCH_URL = 'https://sfelth.itch.io/ludo-of-kosma';
-	var released = function () { return Date.now() >= RELEASE.getTime() || location.hash === '#preview'; };
-	function apply() {
-		var on = released();
-		document.querySelectorAll('[data-after]').forEach(function (e) { e.hidden = !on; });
-		document.querySelectorAll('[data-before]').forEach(function (e) { e.hidden = on; });
-		if (on) return false;
-		var s = Math.max(0, Math.floor((RELEASE.getTime() - Date.now()) / 1000));
-		var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
-		var t = '1月1日 0時に公開 あと' + (d > 0 ? d + '日' : '') + h + '時間' + m + '分';
-		document.getElementById('count').textContent = t;
-		document.getElementById('count2').textContent = t;
-		return true;
-	}
-	if (apply()) { var timer = setInterval(function () { if (!apply()) clearInterval(timer); }, 10000); }
-	window.addEventListener('hashchange', apply);
+(function(){
+var $=function(s){return document.querySelector(s)};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var RELEASE=new Date('2027-01-01T00:00:00+09:00').getTime();
 
-	document.querySelectorAll('[data-itch]').forEach(function (a) { a.href = ITCH_URL; });
-	document.getElementById('share').href = 'https://x.com/intent/post?text=' + encodeURIComponent('Ludo of Kosma') + '&url=' + encodeURIComponent(URL_SELF) + '&hashtags=LudoofKosma';
+/* stars + floating numbers (digits only) */
+var sc=$('#stars'),sx=sc.getContext('2d'),S=[];
+function sz(){sc.width=innerWidth/3|0;sc.height=innerHeight/3|0}sz();addEventListener('resize',sz);
+for(var i=0;i<90;i++)S.push({x:Math.random(),y:Math.random(),z:Math.random(),d:Math.random()<.12?String(Math.random()*10|0):null});
+function stars(t){sx.clearRect(0,0,sc.width,sc.height);sx.font='8px monospace';
+ S.forEach(function(s){var y=(s.y+t*0.00002*(0.3+s.z))%1,x=s.x*sc.width,yy=y*sc.height;
+  if(s.d){sx.fillStyle='rgba(63,224,208,'+(0.15+s.z*0.25)+')';sx.fillText(s.d,x,yy)}
+  else{sx.fillStyle='rgba(143,228,255,'+(0.3+s.z*0.6)+')';sx.fillRect(x|0,yy|0,s.z>.8?2:1,1)}});
+ if(!reduce)requestAnimationFrame(stars)}requestAnimationFrame(stars);
 
+/* number tickers in bands */
+function ticker(el){var s='';for(var i=0;i<120;i++)s+=(Math.random()*100|0)+'  ';el.textContent=s+s}
+ticker($('#tk1'));ticker($('#tk2'));$('#tk2').style.animationDirection='reverse';
 
-	var box = document.getElementById('box'), big = box.querySelector('img');
-	document.querySelectorAll('.pair img, .grid img').forEach(function (i) {
-		i.addEventListener('click', function () { big.src = i.src; box.classList.add('on'); });
-	});
-	box.addEventListener('click', function () { box.classList.remove('on'); });
-	document.addEventListener('keydown', function (e) { if (e.key === 'Escape') box.classList.remove('on'); });
-}());
+/* boot */
+var boot=$('#boot'),fill=boot.querySelector('.fill'),run=boot.querySelector('.run'),pct=boot.querySelector('.pct'),bp=0,bf=0;
+function bootStep(){bp=Math.min(100,bp+(reduce?100:2+Math.random()*5));fill.style.width=bp+'%';run.style.left=bp+'%';run.style.backgroundPosition=(-64*((bf++>>1)%4))+'px 0';pct.textContent=(bp|0)+'%';
+ if(bp<100)setTimeout(bootStep,28);else setTimeout(endBoot,180)}
+function endBoot(){if(boot.classList.contains('out'))return;boot.classList.add('out');boom();setTimeout(typeCatch,400)}
+boot.addEventListener('click',function(){bp=100});bootStep();
+
+function boom(){var f=$('#flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on');document.body.classList.add('shake');setTimeout(function(){document.body.classList.remove('shake')},360)}
+
+/* catch typing */
+function typeCatch(){var t='もう2dアクションではない',el=$('#catch span'),i=0;(function n(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(n,reduce?0:70)})()}
+
+/* logo glitch */
+var logo=$('#logo');setInterval(function(){if(reduce)return;logo.classList.add('glitch');setTimeout(function(){logo.classList.remove('glitch')},120+Math.random()*120)},2600);
+
+/* countdown */
+function pad(n){return(n<10?'0':'')+n}
+function tick(){var d=Math.max(0,RELEASE-Date.now()),s=d/1000|0;$('#cd').textContent=pad(s/86400|0);$('#ch').textContent=pad(s%86400/3600|0);$('#cm').textContent=pad(s%3600/60|0);$('#cs').textContent=pad(s%60);
+ if(d<=0){$('#count').style.display='none';$('#itchsub').textContent='公開中';$('#itchsub2').textContent='公開中'}}
+tick();setInterval(tick,1000);
+
+/* button shake */
+document.querySelectorAll('[data-sh]').forEach(function(a){a.addEventListener('click',boom)});
+
+/* share */
+$('#share').href='https://x.com/intent/post?text='+encodeURIComponent('Ludo of Kosma\nもう2dアクションではない\n2027.1.1 無料公開\n')+'&url='+encodeURIComponent('https://sfelth0833.github.io/ludo-of-kosma/');
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('big50'))count50()}})},{threshold:.2});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+function count50(){var el=$('#n50'),n=0;(function s(){n+=1;el.textContent=n;if(n<50)setTimeout(s,reduce?0:26)})()}
+
+/* videos play only when visible */
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(function(){})}else v.pause()})},{threshold:.25});
+document.querySelectorAll('video[data-src]').forEach(function(v){vio.observe(v)});
+
+/* concept shatter on scroll */
+var tiles=$('#tiles'),T=[];
+for(var r=0;r<5;r++)for(var c=0;c<8;c++){var t=document.createElement('i');t.style.backgroundPosition=(c/7*100)+'% '+(r/4*100)+'%';tiles.appendChild(t);
+ var dx=(c-3.5),dy=(r-2);T.push({el:t,dx:dx*(60+Math.random()*80),dy:dy*(60+Math.random()*80)-80*Math.random(),rot:(Math.random()-.5)*160,dl:Math.random()*.25})}
+var ctall=$('#ctall'),cr=$('#cr'),t2=$('#t2'),t1=$('#t1'),gl=$('#glabel'),shook=false;
+function onScroll(){var r=ctall.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+ var q=Math.min(1,Math.max(0,(p-.3)/.45));
+ T.forEach(function(o){var k=Math.min(1,Math.max(0,(q-o.dl)/(1-o.dl)));k=k*k;o.el.style.transform='translate('+(o.dx*k*3)+'px,'+(o.dy*k*3+k*k*300)+'px) rotate('+(o.rot*k)+'deg) scale('+(1-k*.3)+')';o.el.style.opacity=1-k});
+ cr.style.opacity=q>0&&q<.35?(1-Math.abs(q-.12)/.25):0;
+ t1.style.opacity=1-q*3;t2.style.opacity=Math.min(1,Math.max(0,(q-.55)*3));gl.textContent=q>.5?'決戦Ludo':'2D';gl.style.color=gl.style.borderColor=q>.5?'var(--red)':'var(--cyan)';
+ if(q>.05&&!shook){shook=true;boom()}if(q===0)shook=false}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* characters: lines quoted from the game */
+var CH=[['アルファ','人間の少女','(あ、これガチでやばいヤツだ…!!)','alpha_normal','alpha_nikkori','#3fe0d0'],
+ ['ベータ','旅人','私の名前はベータ…人間の…しがない旅人。','beta_normal','beta_warattazo','#8fe4ff'],
+ ['ガンマ','紅茶の城','どうも御機嫌よう!人間の少女よ。','gamma_normal','gamma_uzai','#ff4fa8'],
+ ['デルタ','幹部','そのLudoかっけぇ!!俺にもやらせろ!!','delta_normal','delta_warai','#ff5a4e'],
+ ['イプシロン','ここの主','…わ、私の曲に…ついてこい!!','epsilon_normal','epsilon_warai','#8a7bff'],
+ ['スティグマ','ロボットの王','私の盤で足掻け、人間。','stigma_normal','stigma_mikudasi','#c03a5a']];
+var cl=$('#charlist');CH.forEach(function(c){var d=document.createElement('div');d.className='ch';d.style.setProperty('--c',c[5]);
+ d.innerHTML='<div class="pic"><img class="a px" src="chr/'+c[3]+'.png" alt="'+c[0]+'" loading="lazy"><img class="b px" src="chr/'+c[4]+'.png" alt="" loading="lazy"></div><div class="bar"></div><div class="nm">'+c[0]+'<small>'+c[1]+'</small></div><q>'+c[2]+'</q>';
+ d.addEventListener('mouseenter',function(){d.classList.add('on')});d.addEventListener('mouseleave',function(){d.classList.remove('on')});
+ d.addEventListener('click',function(){d.classList.toggle('on')});cl.appendChild(d)});
+
+/* sound */
+var bgm=$('#bgm'),snd=$('#snd');snd.addEventListener('click',function(){if(bgm.paused){bgm.volume=.5;bgm.play();snd.textContent='音:ON'}else{bgm.pause();snd.textContent='音:OFF'}});
+
+/* ===== Ludo intrusion: another game flows in ===== */
+var intrOn=!reduce,intrBtn=$('#intr');intrBtn.textContent='割り込み:'+(intrOn?'ON':'OFF');
+intrBtn.addEventListener('click',function(){intrOn=!intrOn;intrBtn.textContent='割り込み:'+(intrOn?'ON':'OFF');if(!intrOn)closeMg();else schedule(4000)});
+var mg=$('#mg'),cv=$('#mgc'),g=cv.getContext('2d'),game=null,raf=0,timer=0,last=-1,busy=false;
+g.imageSmoothingEnabled=false;
+function schedule(ms){clearTimeout(timer);if(intrOn)timer=setTimeout(intrude,ms)}
+function intrude(){if(!intrOn||busy||document.hidden||!$('#boot').classList.contains('out')){schedule(5000);return}
+ var k;do{k=Math.random()*GAMES.length|0}while(k===last&&GAMES.length>1);last=k;var G=GAMES[k];busy=true;
+ $('#cutname').textContent=G.name;var ci=$('#cutin');ci.classList.remove('on');void ci.offsetWidth;ci.classList.add('on');boom();
+ setTimeout(function(){ci.classList.remove('on');startGame(G)},900)}
+function startGame(G){$('#mgname').textContent='Ludo割り込み '+G.name;$('#mghint').textContent=G.hint;game=G.make();game.score=0;game.t=0;game.end=G.len;mg.classList.add('on');
+ var prev=performance.now();cancelAnimationFrame(raf);(function loop(now){var dt=Math.min(.05,(now-prev)/1000);prev=now;game.t+=dt;game.update(dt);draw();$('#mgscore').textContent=game.score;
+  if(game.t<game.end)raf=requestAnimationFrame(loop);else finish()})(prev)}
+function finish(){var r=game.rank();g.fillStyle='rgba(5,7,13,.75)';g.fillRect(0,0,480,200);g.fillStyle=r[1];g.font='32px Dot,monospace';g.textAlign='center';g.fillText(r[0],240,108);g.textAlign='left';
+ setTimeout(function(){closeMg();schedule(16000+Math.random()*8000)},1400)}
+function closeMg(){cancelAnimationFrame(raf);mg.classList.remove('on');game=null;busy=false}
+$('#mgx').addEventListener('click',function(){closeMg();schedule(25000)});
+function draw(){g.fillStyle='#05070d';g.fillRect(0,0,480,200);game.draw(g)}
+function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*480,y:(e.clientY-r.top)/r.height*200}}
+cv.addEventListener('pointerdown',function(e){if(game&&game.tap){e.preventDefault();game.tap(pos(e))}});
+addEventListener('keydown',function(e){if(game&&game.key&&game.key(e.key))e.preventDefault()});
+function ring(x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke()}
+function txt(s,x,y,col,sz){g.fillStyle=col;g.font=(sz||14)+'px Dot,monospace';g.fillText(s,x,y)}
+function pop(o,s,x,y,col){o.pops.push({s:s,x:x,y:y,t:0,c:col})}
+function pops(o,dt){o.pops=o.pops.filter(function(p){p.t+=dt;txt(p.s,p.x,p.y-p.t*30,p.c,16);return p.t<.6})}
+var GAMES=[
+ {name:'音ゲー',hint:'線に重なったら押す',len:7,make:function(){
+  var L=['ArrowLeft','ArrowDown','ArrowUp','ArrowRight'],cols=['#ff4fa8','#3fe0d0','#8a7bff','#ff5a4e'],o={notes:[],pops:[],nt:.3,combo:0};
+  o.update=function(dt){o.nt-=dt;if(o.nt<=0&&o.t<o.end-1){o.notes.push({l:Math.random()*4|0,y:-10});o.nt=.32+Math.random()*.25}
+   o.notes.forEach(function(n){n.y+=150*dt;if(n.y>200&&!n.dead){n.dead=1;o.combo=0;pop(o,'MISS',150+n.l*60,150,'#7d8db0')}});o.notes=o.notes.filter(function(n){return n.y<215&&!n.hit})};
+  o.hit=function(l){var best=null;o.notes.forEach(function(n){if(n.l===l&&!n.dead&&Math.abs(n.y-160)<26&&(!best||Math.abs(n.y-160)<Math.abs(best.y-160)))best=n});
+   if(best){best.hit=1;var d=Math.abs(best.y-160),p=d<9;o.combo++;o.score+=p?100:50;pop(o,p?'PERFECT':'GOOD',130+l*60,140,p?'#3fe0d0':'#8fe4ff')}};
+  o.tap=function(p){var l=Math.floor((p.x-120)/60);if(l>=0&&l<4)o.hit(l)};
+  o.key=function(k){var l=L.indexOf(k);if(l<0){l='dfjk'.indexOf(k);}if(l>=0){o.hit(l);return true}};
+  o.draw=function(g){for(var i=0;i<4;i++){g.fillStyle='rgba(29,44,82,.5)';g.fillRect(122+i*60,0,56,200);ring(150+i*60,160,16,cols[i],3);txt(['←','↓','↑','→'][i],144+i*60,190,'#7d8db0')}
+   g.fillStyle='#eef6ff';g.fillRect(120,159,240,2);
+   o.notes.forEach(function(n){g.fillStyle=cols[n.l];g.fillRect(136+n.l*60,n.y-6,28,12);g.fillStyle='#fff';g.fillRect(136+n.l*60,n.y-6,28,3)});
+   txt(o.combo+' コンボ',384,30,'#3fe0d0',16);pops(o,1/60)};
+  o.rank=function(){return o.score>=900?['PERFECT','#3fe0d0']:o.score>=400?['CLEAR','#8fe4ff']:['もう一回','#ff5a4e']};return o}},
+ {name:'的当て',hint:'輪が重なったら押す',len:6.5,make:function(){
+  var o={pops:[],tg:null,n:0};function nt(){o.tg={x:90+Math.random()*300,y:50+Math.random()*100,r:70,t:0}}nt();
+  o.update=function(dt){var t=o.tg;t.r-=55*dt;if(t.r<6){pop(o,'MISS',t.x-16,t.y,'#7d8db0');nt()}};
+  o.act=function(){var t=o.tg,d=Math.abs(t.r-18);if(d<5){o.score+=100;pop(o,'PERFECT',t.x-30,t.y-20,'#3fe0d0');boom()}else if(d<12){o.score+=50;pop(o,'GOOD',t.x-18,t.y-20,'#8fe4ff')}else pop(o,'MISS',t.x-16,t.y-20,'#7d8db0');nt()};
+  o.tap=function(){o.act()};o.key=function(k){if(k===' '||k==='Enter'){o.act();return true}};
+  o.draw=function(g){var t=o.tg;ring(t.x,t.y,18,'#ff5a4e',3);g.fillStyle='rgba(255,90,78,.25)';g.beginPath();g.arc(t.x,t.y,18,0,7);g.fill();ring(t.x,t.y,t.r,'#3fe0d0',3);txt('スペース / タップ',12,190,'#7d8db0',12);pops(o,1/60)};
+  o.rank=function(){return o.score>=300?['PERFECT','#3fe0d0']:o.score>=150?['CLEAR','#8fe4ff']:['もう一回','#ff5a4e']};return o}},
+ {name:'すごろく',hint:'押して目を止める',len:8,make:function(){
+  var M=[0,2,0,-3,0,3,0,-2,2,0,0,0],o={pops:[],pos:0,die:1,roll:true,wait:0,goal:11};
+  o.update=function(dt){if(o.roll){o.die=1+(Math.random()*6|0)}else{o.wait-=dt;if(o.wait<=0){o.roll=true}}};
+  o.act=function(){if(!o.roll||o.pos>=o.goal)return;o.roll=false;o.wait=.9;var p=Math.min(o.goal,o.pos+o.die);var m=M[p]||0;o.pos=Math.max(0,Math.min(o.goal,p+m));
+   if(m)pop(o,(m>0?'+':'')+m,60+o.pos*33,90,m>0?'#3fe0d0':'#ff5a4e');if(o.pos>=o.goal){o.score=100;o.end=Math.min(o.end,o.t+.8);boom()}else o.score=o.pos};
+  o.tap=function(){o.act()};o.key=function(k){if(k===' '||k==='Enter'){o.act();return true}};
+  o.draw=function(g){for(var i=0;i<12;i++){var m=M[i];g.fillStyle=i===11?'#3fe0d0':m>0?'#2f8f6a':m<0?'#8a2a35':'#1d2c52';g.fillRect(44+i*33,110,30,30);if(m)txt((m>0?'+':'')+m,50+i*33,131,'#eef6ff',12)}
+   g.fillStyle='#ff5a4e';g.fillRect(52+o.pos*33,88,14,18);g.fillStyle='#eef6ff';g.fillRect(55+o.pos*33,82,8,8);
+   g.fillStyle='#eef6ff';g.fillRect(212,22,52,52);g.fillStyle='#05070d';txt(String(o.die),229,58,'#05070d',28);txt('スペース / タップ',12,190,'#7d8db0',12);pops(o,1/60)};
+  o.rank=function(){return o.pos>=o.goal?['ゴール','#3fe0d0']:['もう一回','#ff5a4e']};return o}}
+];
+schedule(9000);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&game)closeMg()});
+})();
 </script>
 </body>
 </html>

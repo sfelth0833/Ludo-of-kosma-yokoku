@@ -357,7 +357,7 @@ tick();setInterval(tick,1000);
 document.querySelectorAll('[data-sh]').forEach(function(a){a.addEventListener('click',boom)});
 
 /* share */
-$('#share').href='https://x.com/intent/post?text='+encodeURIComponent('Ludo of kosma もう2dアクションゲームではない \"ゲーム\"や\"遊び\"で戦うゲーム\n2027.1.1 無料公開\n')+'&url='+encodeURIComponent('https://sfelth0833.github.io/ludo-of-kosma/');
+$('#share').href='https://x.com/intent/post?text='+encodeURIComponent('Ludo of kosma もう2dアクションゲームではない \"ゲーム\"や\"遊び\"で戦うゲーム\n2027.1.1 17:00 無料公開\n')+'&url='+encodeURIComponent('https://sfelth0833.itch.io/ludo-of-kosma');
 
 /* reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('big50'))count50()}})},{threshold:.2});

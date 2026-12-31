@@ -198,7 +198,7 @@ footer dt{color:var(--dim)}footer dd{color:var(--white)}
 
 <div id="top">
 	<button id="snd" aria-label="音">音:OFF</button>
-	<button id="intr">割り込み:ON</button>
+	<button id="intr">割り込み:OFF</button>
 </div>
 
 <main>
@@ -397,7 +397,7 @@ var cl=$('#charlist');CH.forEach(function(c){var d=document.createElement('div')
 var bgm=$('#bgm'),snd=$('#snd');snd.addEventListener('click',function(){if(bgm.paused){bgm.volume=.5;bgm.play();snd.textContent='音:ON'}else{bgm.pause();snd.textContent='音:OFF'}});
 
 /* ===== Ludo intrusion: another game flows in ===== */
-var intrOn=!reduce,intrBtn=$('#intr');intrBtn.textContent='割り込み:'+(intrOn?'ON':'OFF');
+var intrOn=false,intrBtn=$('#intr');intrBtn.textContent='割り込み:'+(intrOn?'ON':'OFF');
 intrBtn.addEventListener('click',function(){intrOn=!intrOn;intrBtn.textContent='割り込み:'+(intrOn?'ON':'OFF');if(!intrOn)closeMg();else schedule(4000)});
 var mg=$('#mg'),cv=$('#mgc'),g=cv.getContext('2d'),game=null,raf=0,timer=0,last=-1,busy=false;
 g.imageSmoothingEnabled=false;
@@ -453,7 +453,6 @@ var GAMES=[
    g.fillStyle='#eef6ff';g.fillRect(212,22,52,52);g.fillStyle='#05070d';txt(String(o.die),229,58,'#05070d',28);txt('スペース / タップ',12,190,'#7d8db0',12);pops(o,1/60)};
   o.rank=function(){return o.pos>=o.goal?['ゴール','#3fe0d0']:['もう一回','#ff5a4e']};return o}}
 ];
-schedule(9000);
 document.addEventListener('visibilitychange',function(){if(document.hidden&&game)closeMg()});
 })();
 </script>
